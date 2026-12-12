@@ -1,6 +1,9 @@
 import { Account } from '../../domain/entities/Account';
 import { AccountOutputDTO } from '../http/dtos/AccountDTOs';
 
+//Mappers: Mapeo de entidad del entity al dominio
+//Conversión de datos provenientes de internet y recibirlas en el dominio
+
 export class AccountMapper {
   static toDomain(dto: AccountOutputDTO): Account {
     const numericBalance =

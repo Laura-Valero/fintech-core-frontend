@@ -1,17 +1,28 @@
 import React from 'react';
 import { Account } from '../../../domain/entities/Account';
 
+// Tarjeta con el resumen de las cuentas para el dashboard
+
 interface AccountSummaryCardProps {
   accounts: Account[];
 }
 
 export const AccountSummaryCard: React.FC<AccountSummaryCardProps> = ({ accounts }) => {
-  const activeAccounts = accounts.filter((a) => a.status === 'ACTIVE');
-  const frozenAccounts = accounts.filter((a) => a.status === 'FROZEN');
+  // Normalizamos a mayúsculas para aceptar "Active" / "ACTIVE" o "Frozen" / "FROZEN"
+  const activeAccounts = accounts.filter(
+    (a) => String(a.status).toUpperCase() === 'ACTIVE'
+  );
+  const frozenAccounts = accounts.filter(
+    (a) => String(a.status).toUpperCase() === 'FROZEN'
+  );
 
-  const totalActiveBalance = activeAccounts.reduce((sum, a) => sum + a.balance, 0);
+  // Convertimos balance a número por seguridad si llega como string desde la API
+  const totalActiveBalance = activeAccounts.reduce(
+    (sum, a) => sum + (Number(a.balance) || 0),
+    0
+  );
 
-  // Formato monetario es presentación visual
+  // Formato monetario de presentación visual
   const formattedTotal = new Intl.NumberFormat('es-CO', {
     style: 'currency',
     currency: 'USD',

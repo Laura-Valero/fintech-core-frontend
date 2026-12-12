@@ -3,7 +3,7 @@ import { AuthSession } from '../../domain/entities/AuthSession';
 import { RegisterUserResponseDataDTO, LoginResponseDataDTO } from '../http/dtos/AuthDTOs';
 
 export class AuthMapper {
-  static toUserDomain(dto: RegisterUserResponseDataDTO): User {
+  static toUserDomain(dto: RegisterUserResponseDataDTO): User { //COnvertir la rsta de resgitrar un usuari a usuario
     return {
       id: dto.id,
       name: dto.name,
@@ -12,7 +12,7 @@ export class AuthMapper {
     };
   }
 
-  static toSessionDomain(dto: LoginResponseDataDTO): AuthSession {
+  static toSessionDomain(dto: LoginResponseDataDTO): AuthSession { //Rsta de un login a un AuthSession
     return {
       token: dto.token,
       user: {

@@ -6,6 +6,8 @@ import { Button } from '../common/Button';
 import { Input } from '../common/Input';
 import { ErrorAlert } from '../common/ErrorAlert';
 
+//Modal para hacer una transferencia
+
 interface TransferFormModalProps {
   accounts: Account[];
   defaultSourceAccountId?: string;

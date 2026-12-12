@@ -21,9 +21,12 @@ export const AccountActions: React.FC<AccountActionsProps> = ({
     return <span className="text-muted small">No autorizado para gestionar</span>;
   }
 
+  // Normalizamos a mayúsculas para aceptar "Active", "ACTIVE" o "active" desde el backend
+  const isActive = String(status).toUpperCase() === 'ACTIVE';
+
   return (
     <div className="account-actions">
-      {status === 'ACTIVE' ? (
+      {isActive ? (
         <Button
           variant="secondary"
           isLoading={isLoading}

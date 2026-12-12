@@ -6,6 +6,8 @@ import { Button } from '../common/Button';
 import { Input } from '../common/Input';
 import { ErrorAlert } from '../common/ErrorAlert';
 
+//Modal / Vetana para hacer un epóstio
+
 interface DepositFormModalProps {
   accounts: Account[];
   defaultAccountId?: string;
@@ -23,7 +25,7 @@ export const DepositFormModal: React.FC<DepositFormModalProps> = ({
   isLoading,
   error,
   onClose,
-  onSubmit,
+  onSubmit, //Función 
 }) => {
   const [accountId, setAccountId] = useState(defaultAccountId || accounts[0]?.id || '');
   const [amountStr, setAmountStr] = useState('');
@@ -53,10 +55,13 @@ export const DepositFormModal: React.FC<DepositFormModalProps> = ({
       return;
     }
 
-    await onSubmit({ accountId, amount: numericAmount });
+    await onSubmit({ accountId, amount: numericAmount }); //Función que se encarga de guardar para en una cuenta, una cantidad
   };
 
-  return (
+
+  /* <form onSubmit={handleSubmit} noValidate>: Mostrar todas las cuentas
+  hndle submit: Enviar el onSumbit*/
+  return ( 
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-card" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
@@ -66,7 +71,7 @@ export const DepositFormModal: React.FC<DepositFormModalProps> = ({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate>
+        <form onSubmit={handleSubmit} noValidate> 
           <div className="modal-body">
             <ErrorAlert error={error} />
 

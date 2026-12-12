@@ -2,6 +2,8 @@ import React from 'react';
 import { Account } from '../../../domain/entities/Account';
 import { AccountCard } from './AccountCard';
 
+//Listado de cuentas
+
 interface AccountListProps {
   accounts: Account[];
   currentUserId?: string;

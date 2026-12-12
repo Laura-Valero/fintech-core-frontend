@@ -8,6 +8,11 @@ import { RegisterPage } from '../pages/RegisterPage';
 import { DashboardPage } from '../pages/DashboardPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
 
+//Definición de todas las rutas que se van a tener dentro de nuestra app, cuales son las páginas a las que yo puedo ir
+   //Register: Si no está autenticado devuelve a login
+   //Dashboard: Autenticado para ir a dashboard, aquí es donde puedo realizar todos los elementos
+   //LoginPage, DashboardPage y RegisterPage están definidos en pages
+
 export const AppRouter: React.FC = () => {
   return (
     <BrowserRouter>
@@ -16,12 +21,12 @@ export const AppRouter: React.FC = () => {
           <Routes>
             <Route path="/" element={<Navigate to="/dashboard" replace />} />
             <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
+            <Route path="/register" element={<RegisterPage />} /> x
             
             {/* Rutas Protegidas mediante AuthGuard con Outlet */}
             <Route element={<AuthGuard />}>
-              <Route path="/dashboard" element={<DashboardPage />} />
-            </Route>
+              <Route path="/dashboard" element={<DashboardPage />} /> 
+            </Route> //En
 
             <Route path="*" element={<NotFoundPage />} />
           </Routes>

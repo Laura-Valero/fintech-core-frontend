@@ -7,6 +7,8 @@ import {
   TransactionHistoryResponseDTO,
 } from '../http/dtos/TransactionDTOs';
 
+//Servicios trabajan con el apiClient: Es una clase utility definida en el HTTP para que la lógica de negocios no dependiera de AXIOS (Pincipios SOLID)
+
 export class TransactionService {
   static async deposit(data: DepositRequestDTO): Promise<DepositResponseDataDTO> {
     return apiClient.post<DepositResponseDataDTO, DepositRequestDTO>('/api/transactions/deposit', data);

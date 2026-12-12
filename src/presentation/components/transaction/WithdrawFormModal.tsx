@@ -6,6 +6,8 @@ import { Button } from '../common/Button';
 import { Input } from '../common/Input';
 import { ErrorAlert } from '../common/ErrorAlert';
 
+//Ventana para hacer un retiro
+
 interface WithdrawFormModalProps {
   accounts: Account[];
   defaultAccountId?: string;

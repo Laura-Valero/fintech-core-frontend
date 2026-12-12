@@ -4,6 +4,7 @@ import { TransferFormModal } from '../../../../src/presentation/components/trans
 import { Account } from '../../../../src/domain/entities/Account';
 
 describe('TransferFormModal', () => {
+  // IDs internos (UUID) y números de cuenta amigables de prueba
   const validAccId1 = '123e4567-e89b-12d3-a456-426614174000';
   const validAccId2 = '987fc543-e89b-12d3-a456-426614174999';
 
@@ -14,7 +15,7 @@ describe('TransferFormModal', () => {
       accountNumber: 'ACC-001',
       balance: 1000,
       status: 'ACTIVE',
-      createdAt: '2026-01-01'
+      createdAt: '2026-01-01',
     },
     {
       id: validAccId2,
@@ -22,10 +23,11 @@ describe('TransferFormModal', () => {
       accountNumber: 'ACC-002',
       balance: 500,
       status: 'ACTIVE',
-      createdAt: '2026-01-01'
+      createdAt: '2026-01-01',
     },
   ];
 
+  // Verifica que el modal no se renderice cuando isOpen es false
   it('retorna null cuando isOpen es false', () => {
     const { container } = render(
       <TransferFormModal
@@ -40,7 +42,8 @@ describe('TransferFormModal', () => {
     expect(container.firstChild).toBeNull();
   });
 
-  it('muestra error de validación cuando el ID de destino es inválido', async () => {
+  // Verifica que muestre error de validación si se envía la cuenta de destino vacía o solo con espacios
+  it('muestra error de validación cuando la cuenta de destino está vacía', async () => {
     render(
       <TransferFormModal
         accounts={mockAccounts}
@@ -52,15 +55,23 @@ describe('TransferFormModal', () => {
       />
     );
 
-    const destInput = screen.getByLabelText('Cuenta de Destino (ID / UUID)');
-    fireEvent.change(destInput, { target: { value: 'invalid-id' } });
+    const destInput = screen.getByLabelText(
+      'Cuenta de Destino (Número de cuenta, ej. ACC-...)'
+    );
+    fireEvent.change(destInput, { target: { value: '   ' } });
 
-    fireEvent.click(screen.getByRole('button', { name: 'Confirmar Transferencia' }));
-    const errorEl = await screen.findByText('ID de cuenta de destino debe ser un UUID válido');
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Confirmar Transferencia' })
+    );
+
+    const errorEl = await screen.findByText(
+      'El número o ID de cuenta de destino es requerido'
+    );
     expect(errorEl).toBeDefined();
   });
 
-  it('envía datos de transferencia válidos', async () => {
+  // Verifica que envíe los datos de transferencia usando el número de cuenta de destino (ej. ACC-002)
+  it('envía datos de transferencia válidos con número de cuenta', async () => {
     const onSubmit = vi.fn().mockResolvedValue(undefined);
     render(
       <TransferFormModal
@@ -74,18 +85,22 @@ describe('TransferFormModal', () => {
       />
     );
 
-    const destInput = screen.getByLabelText('Cuenta de Destino (ID / UUID)');
-    fireEvent.change(destInput, { target: { value: validAccId2 } });
+    const destInput = screen.getByLabelText(
+      'Cuenta de Destino (Número de cuenta, ej. ACC-...)'
+    );
+    fireEvent.change(destInput, { target: { value: 'ACC-002' } });
 
     const amountInput = screen.getByLabelText('Monto a Transferir');
     fireEvent.change(amountInput, { target: { value: '200' } });
 
-    fireEvent.click(screen.getByRole('button', { name: 'Confirmar Transferencia' }));
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Confirmar Transferencia' })
+    );
 
     await waitFor(() => {
       expect(onSubmit).toHaveBeenCalledWith({
         sourceAccountId: validAccId1,
-        destinationAccountId: validAccId2,
+        destinationAccountId: 'ACC-002',
         amount: 200,
         description: undefined,
       });

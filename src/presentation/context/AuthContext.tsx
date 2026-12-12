@@ -14,6 +14,7 @@ interface AuthContextType {
   logout: () => void;
   setSession: (session: AuthSession | null) => void;
 }
+//Seguir guardando la info de forma temporal mientras el usuario está conectado
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
@@ -23,7 +24,9 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   useEffect(() => {
     // Registrar el listener de desautorización 401 centralizado en ApiClient
-    setUnauthorizedListener(() => {
+    //Cual usuario inició sesión
+    //Si ya inició sesión, guarde la info en el local storage o en el almacenamiento
+    setUnauthorizedListener(() => { //Saber si el usuario está autenticado previamente  no peir que in icie sesión nuevamente sin necesidadd
       TokenStorage.removeToken();
       setSessionState(null);
       setStatus('anonymous');

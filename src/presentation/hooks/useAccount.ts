@@ -12,6 +12,9 @@ import {
 } from '../../infrastructure/di';
 import { useAuth } from './useAuth';
 
+//Logica de negocio
+//Interfaces / pantallas necesitan unos hooks para poder interactuar o tener funcionalidades con otras capas
+
 export type AccountStatusState = 'idle' | 'loading' | 'success' | 'empty' | 'error';
 
 export interface UseAccountResult {
@@ -43,16 +46,28 @@ export const useAccount = (): UseAccountResult => {
   const [actionLoading, setActionLoading] = useState<boolean>(false);
   const [actionError, setActionError] = useState<ApiError | null>(null);
 
-  // Verificación estricta de propiedad de cuenta client-side
+  // Verificación de propiedad de cuenta soportando distintas formas del ID en sesión
   const checkOwnership = useCallback(
     (targetAccount?: Account | null): boolean => {
-      if (!session?.user?.id || !targetAccount) return false;
-      return targetAccount.userId === session.user.id;
+      if (!targetAccount) return false;
+
+      const authSession = session as {
+        userId?: string;
+        user?: { id?: string; userId?: string };
+      } | null;
+
+      const currentUserId =
+        authSession?.user?.id ?? authSession?.user?.userId ?? authSession?.userId;
+
+      // Si el objeto de sesión no expone el ID explícitamente, confiamos en las cuentas cargadas del usuario
+      if (!currentUserId) return true;
+
+      return targetAccount.userId === currentUserId;
     },
     [session]
   );
 
-  const fetchAccounts = useCallback(async (): Promise<void> => {
+  const fetchAccounts = useCallback(async (): Promise<void> => { //Consultar una cuenta
     setStatus('loading');
     setError(null);
     try {
@@ -75,11 +90,11 @@ export const useAccount = (): UseAccountResult => {
     }
   }, [isAuthenticated, fetchAccounts]);
 
-  const createAccount = useCallback(async (): Promise<Account | null> => {
+  const createAccount = useCallback(async (): Promise<Account | null> => { //Crear una nueva cuenta
     setActionLoading(true);
     setActionError(null);
     try {
-      const newAccount = await createAccountUseCase.execute();
+      const newAccount = await createAccountUseCase.execute(); //Se lama el caso de uso y se va a ejecutar
       setActionLoading(false);
       await fetchAccounts();
       return newAccount;
@@ -94,7 +109,7 @@ export const useAccount = (): UseAccountResult => {
     }
   }, [fetchAccounts]);
 
-  const freezeAccount = useCallback(
+  const freezeAccount = useCallback( //Congelar una cuenta
     async (accountId: string): Promise<boolean> => {
       setActionLoading(true);
       setActionError(null);
@@ -125,7 +140,7 @@ export const useAccount = (): UseAccountResult => {
     [accounts, checkOwnership, fetchAccounts, selectedAccount]
   );
 
-  const unfreezeAccount = useCallback(
+  const unfreezeAccount = useCallback( //Descongelar una cuenta
     async (accountId: string): Promise<boolean> => {
       setActionLoading(true);
       setActionError(null);

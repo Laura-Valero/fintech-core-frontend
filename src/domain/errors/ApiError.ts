@@ -1,3 +1,6 @@
+//Posibles errores del frontend, no está relacionado al backend
+//Errores que están siendo gestionados de forma local
+
 export interface FieldError {
   field: string;
   message: string;

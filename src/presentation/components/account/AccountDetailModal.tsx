@@ -3,6 +3,8 @@ import { Account } from '../../../domain/entities/Account';
 import { TransactionHistory } from '../../../domain/entities/Transaction';
 import { Button } from '../common/Button';
 
+//Modal para el detalle
+
 interface AccountDetailModalProps {
   account: Account | null;
   history: TransactionHistory | null;

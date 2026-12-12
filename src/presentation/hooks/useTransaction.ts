@@ -34,7 +34,7 @@ export const useTransaction = (): UseTransactionResult => {
     setLastResult(null);
   }, []);
 
-  const deposit = useCallback(
+  const deposit = useCallback( //Funciones de depositar
     async (params: DepositParams, onSuccess?: () => void): Promise<DepositResult | null> => {
       setStatus('loading');
       setError(null);
@@ -59,7 +59,7 @@ export const useTransaction = (): UseTransactionResult => {
     []
   );
 
-  const withdraw = useCallback(
+  const withdraw = useCallback( //Función de retirar
     async (params: WithdrawParams, onSuccess?: () => void): Promise<WithdrawResult | null> => {
       setStatus('loading');
       setError(null);
@@ -84,7 +84,7 @@ export const useTransaction = (): UseTransactionResult => {
     []
   );
 
-  const transfer = useCallback(
+  const transfer = useCallback( //Función de hacer una transferencia
     async (params: TransferParams, onSuccess?: () => void): Promise<TransactionRecord | null> => {
       setStatus('loading');
       setError(null);

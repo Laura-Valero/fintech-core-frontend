@@ -1,3 +1,6 @@
+//Archivo di: di es dependency inyection 
+//Que todas las clases tengan el objeto que están esperando tanto de infraestructura como de aplicación (Inicializador de todos los elementos de la aplicación)
+
 import { ApiAuthRepository } from './repositories/ApiAuthRepository';
 import { ApiAccountRepository } from './repositories/ApiAccountRepository';
 import { ApiTransactionRepository } from './repositories/ApiTransactionRepository';
@@ -15,8 +18,8 @@ import { TransferMoneyUseCase } from '../application/transaction/TransferMoneyUs
 import { GetTransactionHistoryUseCase } from '../application/transaction/GetTransactionHistoryUseCase';
 
 // Repositorios Concretos
-export const authRepository = new ApiAuthRepository();
-export const accountRepository = new ApiAccountRepository();
+export const authRepository = new ApiAuthRepository(); //Repositorio de autenticación en la infraestrutura
+export const accountRepository = new ApiAccountRepository(); 
 export const transactionRepository = new ApiTransactionRepository();
 
 // Casos de Uso Auth

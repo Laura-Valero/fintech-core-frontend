@@ -1,6 +1,8 @@
 import React from 'react';
 import { TransactionRecord } from '../../../domain/entities/Transaction';
 
+//Listado de todas las cuentas
+
 interface TransactionHistoryListProps {
   transactions: TransactionRecord[];
 }

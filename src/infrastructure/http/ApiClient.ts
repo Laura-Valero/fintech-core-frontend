@@ -16,31 +16,31 @@ export const setUnauthorizedListener = (listener: UnauthorizedListener | null): 
   unauthorizedListener = listener;
 };
 
-class ApiClient {
+class ApiClient { //Va a hacer las peticiones
   private readonly client: AxiosInstance;
 
   constructor() {
     this.client = axios.create({
-      baseURL: ENV.VITE_API_URL,
+      baseURL: ENV.VITE_API_URL, //variable env es cargada por API para poder configurar a axios diciendo que todas las peticiones que se hagan van a ir a la variable de ambiente llamada APIURL
       headers: {
         'Content-Type': 'application/json',
       },
     });
 
-    this.setupInterceptors();
+    this.setupInterceptors(); //Configurar los interceptores
   }
 
-  private setupInterceptors(): void {
+  private setupInterceptors(): void { 
     // Interceptor de Petición: inyectar token Bearer desde TokenStorage
     this.client.interceptors.request.use(
       (config: InternalAxiosRequestConfig) => {
         const token = TokenStorage.getToken();
         if (token && config.headers) {
-          config.headers.Authorization = `Bearer ${token}`;
+          config.headers.Authorization = `Bearer ${token}`; //Si la petición necesita el token, lo agrega
         }
         return config;
       },
-      (error: unknown) => Promise.reject(error)
+      (error: unknown) => Promise.reject(error) //Si recibe un error, lo gestiona
     );
 
     // Interceptor de Respuesta: detectar 401 e invalidar sesión globalmente
@@ -63,6 +63,7 @@ class ApiClient {
     );
   }
 
+  //Peticiones get, post, patch, put, delete
   public async get<T>(url: string): Promise<T> {
     try {
       const response = await this.client.get<ApiSuccessEnvelope<T>>(url);

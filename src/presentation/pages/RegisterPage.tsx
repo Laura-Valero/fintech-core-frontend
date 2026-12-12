@@ -64,6 +64,9 @@ export const RegisterPage: React.FC = () => {
     }
   };
 
+  /*<h2>Registro de Usuario</h2>   //Título
+  {successMessage && <div className="alert alert-success">{successMessage}</div>} //Si es exitoso muestra este mensaje   
+  <ErrorAlert error={generalError} />   //Muestra si hay un error   */
   return (
     <div className="page-card">
       <h2>Registro de Usuario</h2>

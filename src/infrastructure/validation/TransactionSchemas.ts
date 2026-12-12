@@ -6,7 +6,8 @@ export const TransferMoneySchema = z.object({
     .uuid({ message: 'ID de cuenta de origen debe ser un UUID válido' }),
   destinationAccountId: z
     .string({ required_error: 'La cuenta de destino es requerida' })
-    .uuid({ message: 'ID de cuenta de destino debe ser un UUID válido' }),
+    .trim()
+    .min(1, { message: 'El número o ID de cuenta de destino es requerido' }),
   amount: z
     .number({ required_error: 'El monto es requerido' })
     .positive({ message: 'El monto a transferir debe ser un número estrictamente mayor a cero' }),

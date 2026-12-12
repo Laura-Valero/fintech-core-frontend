@@ -2,6 +2,8 @@ import React from 'react';
 import { Account } from '../../../domain/entities/Account';
 import { AccountActions } from './AccountActions';
 
+//Tarjeta para la cuenta
+
 interface AccountCardProps {
   account: Account;
   isOwner: boolean;

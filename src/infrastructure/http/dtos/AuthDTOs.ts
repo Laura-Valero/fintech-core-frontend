@@ -1,3 +1,5 @@
+//DTOS: Datos que voy a transferir con la Api, datos con los qe se habla con la API y cuales devuelve
+
 export interface RegisterUserRequestDTO {
   name: string;
   email: string;

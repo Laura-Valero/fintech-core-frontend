@@ -29,9 +29,9 @@ export interface WithdrawResult {
   withdrawnAt: string;
 }
 
-export interface TransactionRepository {
-  transfer(params: TransferParams): Promise<TransactionRecord>;
-  deposit(params: DepositParams): Promise<DepositResult>;
-  withdraw(params: WithdrawParams): Promise<WithdrawResult>;
-  getHistory(accountId: string): Promise<TransactionHistory>;
+export interface TransactionRepository { //Parámetros
+  transfer(params: TransferParams): Promise<TransactionRecord>;  //Transferencia
+  deposit(params: DepositParams): Promise<DepositResult>; //Depósito
+  withdraw(params: WithdrawParams): Promise<WithdrawResult>; //Retiro
+  getHistory(accountId: string): Promise<TransactionHistory>; //Historial de transacciones de una cuenta
 }

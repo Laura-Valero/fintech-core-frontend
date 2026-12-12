@@ -1,6 +1,8 @@
 import { AccountRepository } from '../../domain/repositories/AccountRepository';
 import { Account } from '../../domain/entities/Account';
 
+//Casos de uso
+
 export class CreateAccountUseCase {
   constructor(private readonly accountRepository: AccountRepository) {}
 
